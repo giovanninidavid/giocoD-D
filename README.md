@@ -1,9 +1,41 @@
 # ⚔️ Le Cripte di Valnera
 
-Dungeon crawler cooperativo **in rete locale (stessa Wi-Fi)** con regole ispirate a **D&D 5ª edizione**.
-Un computer fa da server; tutti gli altri (PC, tablet, telefoni) giocano dal **browser**, senza installare niente.
+Dungeon crawler cooperativo con regole ispirate a **D&D 5ª edizione**, con vista 3D in prima persona.
+Si gioca dal **browser**, senza installare niente, ognuno col suo telefono, tablet o PC.
 
-## Come avviarlo
+**Per giocare: https://giovanninidavid.github.io/giocoD-D/**
+
+## Giocare in rete (stessa Wi-Fi)
+
+Funziona come per il Bombarolo: un dispositivo crea la partita e gli altri entrano con un codice.
+
+1. Aprite tutti la pagina del gioco, collegati allo stesso Wi-Fi.
+2. Su un dispositivo premete **📡 Crea partita in rete → Crea la partita**: compare un codice, per esempio `DRAGO42`.
+   Questo dispositivo fa da "tavolo": tiene il dungeon, quindi deve restare acceso con la pagina aperta
+   (meglio un PC o un tablet in carica, con lo schermo che non si spegne).
+3. Sugli altri dispositivi premete **🔑 Entra con il codice**, scrivete il codice e premete **Entra**.
+4. Ognuno sceglie nome e classe ed entra nel dungeon. Ci si può unire anche a partita iniziata.
+
+Se una pagina si ricarica o il telefono perde la linea, basta rientrare con lo stesso codice:
+l'eroe viene ritrovato. I dispositivi si parlano direttamente tra loro. Serve Internet solo all'inizio,
+per trovarsi con il codice: lo fa il servizio gratuito PeerJS.
+
+Se non si collegano, a volte la colpa è di una rete "ospiti" o aziendale che isola i dispositivi tra loro.
+In quel caso provate l'hotspot di un telefono.
+
+Con **🖥️ Su questo schermo** invece si gioca da un solo dispositivo: si creano più eroi e si guidano a turno.
+
+### Pubblicarlo con GitHub Pages
+
+Nel repository vai su **Settings → Pages**. Alla voce **Source** scegli **Deploy from a branch**, poi il branch
+`main` e la cartella `/ (root)`, e salva. Dopo un minuto il gioco è online all'indirizzo qui sopra.
+
+La pagina `index.html` è generata da `tools/build.py` a partire da `server.js` e dalla cartella `public/`:
+dopo una modifica al gioco, rigenerala con `python3 tools/build.py`.
+
+## In alternativa: server sul proprio computer
+
+Se non c'è Internet, un computer può fare da server per tutta la Wi-Fi.
 
 1. Installa **Node.js** (versione 16 o superiore) da https://nodejs.org sul computer che farà da server.
 2. Avvia il server:
@@ -18,8 +50,7 @@ Un computer fa da server; tutti gli altri (PC, tablet, telefoni) giocano dal **b
    Chi è sul computer del server può usare `http://localhost:3000`.
 
 > Se gli altri non riescono a collegarsi: al primo avvio Windows chiede se consentire Node.js sulle
-> reti **private**, rispondi **Consenti**. Controlla anche che tutti siano sulla stessa Wi-Fi
-> (non sulla rete "ospiti", che spesso isola i dispositivi).
+> reti **private**, rispondi **Consenti**. Controlla anche che tutti siano sulla stessa Wi-Fi.
 > Per cambiare porta: `PORT=4000 node server.js` (su Windows: `set PORT=4000 && node server.js`).
 
 Non serve `npm install`: il gioco non ha dipendenze.

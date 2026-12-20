@@ -207,3 +207,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #bag .item .txt { flex-basis: calc(100% - 50px); }
   #bag .btns { width: 100%; }
 }
+@media (max-width: 520px) {
+  #bagHud, #mapwrap:not(.v3) #bagHud { top: 44px; right: auto; left: 8px; }
+  #netBadge { top: 84px !important; }
+}
