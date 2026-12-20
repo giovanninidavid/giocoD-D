@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#120f18">
+<title>Le Cripte di Valnera — D&amp;D in LAN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="join" class="overlay hidden">
+  <div class="joinbox">
+    <h1>⚔️ Le Cripte di Valnera</h1>
+    <p class="sub">Dungeon crawler cooperativo con regole ispirate a D&amp;D 5ª edizione</p>
+    <label class="namefield">Nome dell'eroe
+      <input id="name" maxlength="16" autocomplete="off" placeholder="es. Thalia">
+    </label>
+    <div class="label">Scegli la classe</div>
+    <div id="classes" class="classes"></div>
+    <button id="joinBtn" class="primary">Entra nel dungeon</button>
+    <div id="joinErr" class="err"></div>
+    <div id="joinInfo" class="joininfo"></div>
+  </div>
+</div>
+
+<div id="game" class="hidden">
+  <div id="mapwrap">
+    <canvas id="cv"></canvas>
+    <div id="hud"><span id="depth"></span><span id="compass"></span><span id="conn"></span></div>
+    <button id="viewBtn" class="hidden">🗺️ Mappa</button>
+    <button id="muteBtn" title="Audio">🔊</button>
+    <button id="bagHud" title="Zaino (I)">🎒</button>
+    <div id="hurt"></div>
+    <div id="hover"></div>
+    <div id="banner"></div>
+    <div id="dpad">
+      <button data-d="-1,-1">↖</button><button data-d="0,-1">↑</button><button data-d="1,-1">↗</button>
+      <button data-d="-1,0">←</button><button id="dpEnd" title="Fine turno">⏎</button><button data-d="1,0">→</button>
+      <button data-d="-1,1">↙</button><button data-d="0,1">↓</button><button data-d="1,1">↘</button>
+    </div>
+  </div>
+  <aside id="side">
+    <div id="sheet" class="panel"></div>
+    <div id="turnbox" class="panel"></div>
+    <div id="actions" class="panel actions"></div>
+    <div id="cmds" class="panel cmds">
+      <button id="endTurn">Fine turno ⏎</button>
+      <button id="descend">Scendi ▼</button>
+      <button id="rest">Riposo lungo 🔥</button>
+    </div>
+    <div id="order" class="panel"></div>
+    <div id="party" class="panel"></div>
+    <div id="log" class="panel log"></div>
+    <form id="chat" class="chat"><input id="chatIn" placeholder="Scrivi al gruppo… (T)" maxlength="200" autocomplete="off"></form>
+    <details class="panel help">
+      <summary>📖 Come si gioca</summary>
+      <ul>
+        <li><b>Vista 3D (prima persona):</b> W / ↑ avanti, S / ↓ indietro, A / D passo laterale, Q E / ← → per girarti, Z per voltarti. Sulla croce: ↑↓ avanti/indietro, ←→ girarsi, ↖↗ passo laterale. Clicca mostri, alleati o il pavimento. Il pulsante in alto a destra passa alla mappa.</li>
+        <li><b>Vista mappa:</b> frecce / WASD, diagonali Q E Z C (o tastierino numerico). Puoi anche cliccare una casella.</li>
+        <li><b>Esplorazione:</b> ognuno si muove liberamente. Quando un mostro vi nota, si tira l'<b>iniziativa</b> (d20 + DES) e si gioca a turni.</li>
+        <li><b>Il tuo turno:</b> 6 caselle di movimento, 1 <b>azione</b> e 1 <b>azione bonus</b>. Poi premi <b>Fine turno</b> (Invio / F).</li>
+        <li><b>Attaccare:</b> clicca un mostro (o vai contro di lui) per l'attacco base, oppure scegli un'azione (tasti 1-6) e poi il bersaglio.</li>
+        <li><b>Tiro per colpire:</b> d20 + bonus ≥ Classe Armatura. 20 naturale = critico (dadi doppi), 1 naturale = mancato.</li>
+        <li><b>Furtività:</b> i mostri addormentati (💤) non vi hanno ancora visto: attaccarli dà vantaggio e li coglie di sorpresa. Il ladro viene notato solo da vicino.</li>
+        <li><b>A 0 PF</b> sei privo di sensi e tiri i TS contro morte (3 successi = stabile, 3 fallimenti = morte). Una cura ti rialza.</li>
+        <li><b>Porte e tesori:</b> vai contro una porta o un forziere (o cliccalo) per aprirlo. Le porte chiuse a chiave si scassinano (ladro) o si forzano (tiro di Forza), oppure si aprono con una chiave 🗝️ trovata nei forzieri. Ogni piano ha una stanza del tesoro con oggetti magici… e qualche forziere è un Mimic!</li>
+        <li><b>Zaino 🎒 (tasto I):</b> gli oggetti magici che trovi vanno nello zaino (quelli migliori si indossano da soli). Da lì puoi indossarli, toglierli, lasciarli a terra o passarli a un compagno vicino, insieme a pozioni, chiavi e monete. In combattimento costa l'azione bonus.</li>
+        <li><b>Riposo lungo:</b> una volta per piano, fuori dal combattimento. <b>Scale ▼:</b> tutto il gruppo deve essere vicino.</li>
+        <li>Ogni 3 piani c'è un <b>boss</b>. Buona fortuna!</li>
+      </ul>
+      <button id="leave" class="danger">Abbandona il personaggio</button>
+    </details>
+  </aside>
+</div>
+<div id="bagwrap" class="hidden"><div id="bag" class="panel"></div></div>
+<div id="toast"></div>
+<script src="client.js"></script>
+<script src="three.min.js"></script>
+<script src="view3d.js"></script>
+</body>
+</html>
